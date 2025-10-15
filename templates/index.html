@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>Elevate Your iOS Experience</h1>
+      <p>Discover premium accessories and gadgets for your iPhone and other Apple devices.</p>
+      <div class="hero-buttons">
+        <a href="" class="btn btn-primary">Shop Now</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="{{ url_for('static', filename='uploads/image1.jpg') }}" alt="iOS Gadgets Collection">
+    </div>
+  </div>
+</section>
+
+<section id="products" class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-description">Handpicked selection of our best iOS gadgets and accessories</p>
+    </div>
+    <div class="product-grid">
+      {% for product in products %}
+      <div class="card">
+        <div class="card-image">
+          <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+        </div>
+        <div class="card-content">
+          <h3>{{ product.name }}</h3>
+          <p class="card-description">{{ product.description }}</p>
+          <div class="card-footer">
+            <p class="price">₱{{ "%.2f"|format(product.price) }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

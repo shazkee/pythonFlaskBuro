@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<section class="section" id="signup">
+  <div class="signup-container">
+    <h2 class="signup-title">Create Your Account</h2>
+    <p class="signup-subtitle">Join <span class="brand">S&C iOS GADGETS</span> and start exploring</p>
+
+    <form method="POST" class="signup-form">
+      <label>Username</label>
+      <input type="text" name="username" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <label>Location</label>
+      <input type="text" name="location" placeholder="Enter your city or address" required>
+
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+
+    <p class="signup-footer">
+      Already have an account? <a href="{{ url_for('login') }}">Login here</a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

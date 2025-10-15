@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<section class="section" id="orders">
+  <div class="container">
+    <div class="section-heading">
+      <h2 class="section-title">My Orders</h2>
+      <p class="section-description">Here are all the products you’ve purchased.</p>
+    </div>
+
+    {% if orders %}
+      {% for order in orders %}
+      <div class="order-card">
+        <div class="product-info">
+          <img src="{{ url_for('static', filename=order.product.image) }}" alt="{{ order.product.name }}">
+          <div class="product-details">
+            <div><strong>{{ order.product.name }}</strong></div>
+            <div>x{{ order.quantity }}</div>
+          </div>
+        </div>
+
+        <div class="note">
+          Order date: <strong>{{ order.id }}</strong><br>
+          Estimated delivery: <strong>Pending</strong>
+        </div>
+
+        <div>
+           <p>📍Shipping to: {{ user.location or "No location set" }}</p>
+        </div>
+
+        <div class="actions">
+          <div class="order-status">
+            ✔ Order is being processed
+            <span class="completed">PENDING</span>
+          </div>
+          <div class="price">
+            ₱{{ "%.2f"|format(order.product.price * order.quantity) }}
+          </div>
+        </div>
+
+        <div class="actions buttons-right">
+          <button class="btn">Contact Seller</button>
+          <button class="btn">Cancel</button>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="no-orders">You have no orders yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

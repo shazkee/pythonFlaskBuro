@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}All Products{% endblock %}
+
+{% block content %}
+<section class="section" id="all-products">
+  <div class="container">
+    <h2 class="section-title">All Products</h2>
+    <p class="section-description">Explore our premium Apple accessories and gadgets.</p>
+
+    <div class="product-grid">
+      {% if products %}
+        {% for product in products %}
+        <div class="card">
+          <div class="card-image">
+            <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+          </div>
+          <div class="card-content">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="card-footer">
+              <span class="price">₱{{ "%.2f"|format(product.price) }}</span>
+              <span class="stock">Stock: {{ product.stock }}</span>
+            </div>
+            <form action="{{ url_for('buy_product', product_id=product.id) }}" method="POST">
+              <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" required>
+              <button type="submit" class="btn">Buy</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="no-products">No products found.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
