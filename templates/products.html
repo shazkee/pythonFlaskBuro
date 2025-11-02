@@ -16,15 +16,28 @@
           </div>
           <div class="card-content">
             <h3>{{ product.name }}</h3>
-            <p>{{ product.description }}</p>
+            <p>{{ product.description[:100] }}...</p>
             <div class="card-footer">
               <span class="price">₱{{ "%.2f"|format(product.price) }}</span>
               <span class="stock">Stock: {{ product.stock }}</span>
             </div>
-            <form action="{{ url_for('buy_product', product_id=product.id) }}" method="POST">
-              <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" required>
-              <button type="submit" class="btn">Buy</button>
-            </form>
+
+            <!-- Action Buttons -->
+            <div class="card-actions">
+              <!-- View Details Button -->
+              <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-details">
+                View Details
+              </a>
+
+              <!-- Checkout / Buy Now Button -->
+              {% if product.stock > 0 %}
+              <a href="{{ url_for('checkout', product_id=product.id) }}" class="btn btn-buy">
+                Buy Now
+              </a>
+              {% else %}
+              <button class="btn btn-soldout" disabled>Sold Out</button>
+              {% endif %}
+            </div>
           </div>
         </div>
         {% endfor %}

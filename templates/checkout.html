@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Checkout - {{ product.name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container checkout-container">
+    <h2 class="checkout-title">Checkout: {{ product.name }}</h2>
+
+    <div class="checkout-grid">
+      <div class="checkout-image">
+        <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+      </div>
+
+      <div class="checkout-info">
+        <p class="price">Price: ₱{{ "%.2f"|format(product.price) }}</p>
+        <p class="stock">Available Stock: {{ product.stock }}</p>
+        <p class="description">{{ product.description }}</p>
+
+        {% if product.stock > 0 %}
+        <form method="POST">
+          <label for="quantity">Quantity:</label>
+          <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ product.stock }}" required>
+          <button type="submit" class="form-submit">Buy Now</button>
+        </form>
+        {% else %}
+        <p class="sold-out">Sold Out</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

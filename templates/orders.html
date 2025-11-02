@@ -12,36 +12,41 @@
     {% if orders %}
       {% for order in orders %}
       <div class="order-card">
+        <div class="order-header">
+          <p><strong>Order Date:</strong> {{ order.date.strftime('%b %d, %Y %H:%M') }}</p>
+        </div>
+
         <div class="product-info">
           <img src="{{ url_for('static', filename=order.product.image) }}" alt="{{ order.product.name }}">
           <div class="product-details">
             <div><strong>{{ order.product.name }}</strong></div>
-            <div>x{{ order.quantity }}</div>
+            <div>Quantity: {{ order.quantity }}</div>
+            <div>Price: ₱{{ "%.2f"|format(order.product.price) }}</div>
           </div>
         </div>
 
         <div class="note">
-          Order date: <strong>{{ order.id }}</strong><br>
           Estimated delivery: <strong>Pending</strong>
         </div>
 
         <div>
-           <p>📍Shipping to: {{ user.location or "No location set" }}</p>
+          <p>📍 Shipping to: {{ user.location or "No location set" }}</p>
         </div>
 
         <div class="actions">
           <div class="order-status">
             ✔ Order is being processed
-            <span class="completed">PENDING</span>
           </div>
           <div class="price">
-            ₱{{ "%.2f"|format(order.product.price * order.quantity) }}
+            <strong>Total: ₱{{ "%.2f"|format(order.product.price * order.quantity) }}</strong>
           </div>
         </div>
 
         <div class="actions buttons-right">
           <button class="btn">Contact Seller</button>
-          <button class="btn">Cancel</button>
+          <form action="{{ url_for('cancel_order', order_id=order.id) }}" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-danger">Cancel</button>
+          </form>
         </div>
       </div>
       {% endfor %}

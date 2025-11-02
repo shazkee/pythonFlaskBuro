@@ -1169,7 +1169,6 @@ footer p {
   margin: 0;
 }
 
-/* --- Add Product Form Styling --- */
 .form-page {
   max-width: 500px;
   margin: 4rem auto;
@@ -1241,4 +1240,227 @@ footer p {
 .form-submit:hover {
   background-color: rgba(0, 116, 228, 0.9);
   transform: translateY(-2px);
+}
+
+.flash-messages {
+    position: fixed;      
+    top: 20px;            
+    left: 50%;            
+    transform: translateX(-50%);
+    z-index: 9999;        
+    display: flex;
+    flex-direction: column;
+    gap: 10px;            
+    align-items: center;  
+}
+
+.flash-message {
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #fff;
+    min-width: 250px;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    animation: fadein 0.5s, fadeout 0.5s 3s;
+}
+
+.flash-message.success { background-color: #4CAF50; }
+.flash-message.danger { background-color: #f44336; }
+.flash-message.warning { background-color: #ff9800; } 
+.flash-message.info { background-color: #2196F3; } 
+
+@keyframes fadein {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes fadeout {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.checkout-container {
+  max-width: 800px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: var(--secondary);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.checkout-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: var(--foreground);
+}
+
+.checkout-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.checkout-image {
+  text-align: center;
+}
+
+.checkout-image img {
+  max-width: 300px;
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.checkout-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checkout-info .price {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.checkout-info .stock {
+  color: var(--muted);
+}
+
+.checkout-info .description {
+  color: var(--foreground);
+}
+
+.checkout-info form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checkout-info input[type="number"] {
+  padding: 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+.checkout-info input[type="number"]:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 116, 228, 0.2);
+}
+
+.checkout-info .form-submit {
+  padding: 0.85rem;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.checkout-info .form-submit:hover {
+  background-color: rgba(0, 116, 228, 0.9);
+  transform: translateY(-2px);
+}
+
+.checkout-info .sold-out {
+  font-weight: bold;
+  color: red;
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .checkout-grid {
+    flex-direction: row;
+    gap: 3rem;
+  }
+  .checkout-image,
+  .checkout-info {
+    flex: 1;
+  }
+}
+
+.product-detail-container {
+  max-width: 900px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: var(--secondary);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.product-detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.product-detail-image {
+  text-align: center;
+}
+
+.product-detail-image img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.product-detail-image img:hover {
+  transform: scale(1.05);
+}
+
+.product-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-detail-info h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.product-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.product-stock {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.product-description {
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .product-detail-grid {
+    flex-direction: row;
+    gap: 3rem;
+  }
+
+  .product-detail-image,
+  .product-detail-info {
+    flex: 1;
+  }
 }

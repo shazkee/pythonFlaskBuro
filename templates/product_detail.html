@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<section class="section product-detail-section">
+  <div class="container product-detail-container">
+    <div class="product-detail-grid">
+      <div class="product-detail-image">
+        <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+      </div>
+
+      <div class="product-detail-info">
+        <h2>{{ product.name }}</h2>
+        <p class="product-price">₱{{ "%.2f"|format(product.price) }}</p>
+        <p class="product-stock">Stock: {{ product.stock }}</p>
+        <p class="product-description">{{ product.description }}</p>
+
+        <p class="product-sold">
+          Sold: 
+          {% set total_sold = product.orders | map(attribute='quantity') | sum %}
+          {{ total_sold }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

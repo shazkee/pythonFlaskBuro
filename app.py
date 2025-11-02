@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.utils import secure_filename
+from datetime import datetime
+from sqlalchemy import func
 import os
 
 app = Flask(__name__)
@@ -34,28 +36,47 @@ class Order(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     product_id = db.Column(db.Integer, db.ForeignKey('product.id'))
     quantity = db.Column(db.Integer, default=1)
+    date = db.Column(db.DateTime, default=datetime.utcnow)  # NEW: order date
     user = db.relationship('User', backref='orders')
     product = db.relationship('Product', backref='orders')
 
 @app.route('/')
 def index():
+
     products = Product.query.all()
-    return render_template('index.html', products=products)
+
+    top_products = db.session.query(
+        Product,
+        func.sum(Order.quantity).label('total_sold')
+    ).outerjoin(Order, Product.id == Order.product_id)\
+     .group_by(Product.id)\
+     .order_by(func.coalesce(func.sum(Order.quantity), 0).desc())\
+     .limit(6).all()
+
+    featured_products = [p[0] for p in top_products]
+
+    return render_template('index.html', products=products, featured_products=featured_products)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['email']
+        identifier = request.form['identifier']
         password = request.form['password']
-        user = User.query.filter_by(email=email, password=password).first()
-        if user:
+
+        user = User.query.filter(
+            (User.email == identifier) | (User.username == identifier)
+        ).first()
+
+        if user and user.password == password:
             session['user_id'] = user.id
             session['is_admin'] = user.is_admin
             flash('Login successful!', 'success')
             return redirect(url_for('admin_dashboard' if user.is_admin else 'index'))
         else:
             flash('Invalid credentials', 'danger')
+
     return render_template('login.html')
+
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
@@ -108,6 +129,54 @@ def buy_product(product_id):
     flash(f'Successfully purchased {quantity} x {product.name}!', 'success')
     return redirect(url_for('view_products'))
 
+@app.route('/checkout/<int:product_id>', methods=['GET', 'POST'])
+def checkout(product_id):
+    if 'user_id' not in session:
+        flash('You must log in to checkout.', 'warning')
+        return redirect(url_for('login'))
+
+    product = Product.query.get_or_404(product_id)
+
+    if request.method == 'POST':
+        quantity = int(request.form['quantity'])
+        if quantity > product.stock:
+            flash('Not enough stock available.', 'danger')
+            return redirect(url_for('checkout', product_id=product.id))
+
+        product.stock -= quantity
+        order = Order(user_id=session['user_id'], product_id=product.id, quantity=quantity)
+        db.session.add(order)
+        db.session.commit()
+
+        flash(f'Successfully purchased {quantity} x {product.name}!', 'success')
+        return redirect(url_for('view_orders'))
+
+    return render_template('checkout.html', product=product)
+
+@app.route('/product/<int:product_id>')
+def product_detail(product_id):
+    product = Product.query.get_or_404(product_id)
+    return render_template('product_detail.html', product=product)
+
+@app.route('/orders/cancel/<int:order_id>', methods=['POST'])
+def cancel_order(order_id):
+    if 'user_id' not in session:
+        flash('You must log in to cancel an order.', 'warning')
+        return redirect(url_for('login'))
+
+    order = Order.query.get_or_404(order_id)
+
+    if order.user_id != session['user_id']:
+        flash('You cannot cancel this order.', 'danger')
+        return redirect(url_for('view_orders'))
+
+    order.product.stock += order.quantity
+
+    db.session.delete(order)
+    db.session.commit()
+    flash(f'Order #{order.id} has been canceled.', 'info')
+    return redirect(url_for('view_orders'))
+
 
 @app.route('/orders')
 def view_orders():
@@ -116,7 +185,7 @@ def view_orders():
         return redirect(url_for('login'))
 
     user = User.query.get(session['user_id'])
-    orders = Order.query.filter_by(user_id=user.id).all()
+    orders = Order.query.filter_by(user_id=user.id).order_by(Order.date.desc()).all()
     return render_template('orders.html', orders=orders, user=user)
 
 @app.route('/about')
